@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    tools:context="com.rianda.mtani.SecurityAdminActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@android:drawable/ic_menu_revert"
+            app:title="Security &amp; Admin (RBAC)"
+            app:titleTextColor="@color/black" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tab_layout_security"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:tabIndicatorColor="@color/green_mtani"
+            app:tabSelectedTextColor="@color/green_mtani"
+            app:tabTextColor="@android:color/darker_gray">
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="User Management" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Audit Log" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="API Monitor" />
+        </com.google.android.material.tabs.TabLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- User Management Section (Default) -->
+            <LinearLayout
+                android:id="@+id/layout_user_management"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        android:layout_width="150dp"
+                        android:layout_height="wrap_content"
+                        android:hint="Filter Role">
+                        <AutoCompleteTextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="none"
+                            android:text="Semua"
+                            android:textSize="12sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <Button
+                        android:id="@+id/btn_add_user"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:backgroundTint="@color/green_mtani"
+                        android:text="+ User"
+                        android:textAllCaps="false"
+                        app:icon="@android:drawable/ic_input_add" />
+                </RelativeLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="2dp">
+
+                    <TableLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:stretchColumns="*">
+
+                        <TableRow android:background="#EEEEEE" android:padding="8dp">
+                            <TextView android:text="Nama" android:textStyle="bold" android:textSize="12sp" />
+                            <TextView android:text="Role" android:textStyle="bold" android:textSize="12sp" />
+                            <TextView android:text="Status" android:textStyle="bold" android:textSize="12sp" />
+                            <TextView android:text="Aksi" android:textStyle="bold" android:textSize="12sp" />
+                        </TableRow>
+
+                        <TableRow android:padding="8dp">
+                            <TextView android:text="Admin HO" android:textSize="11sp" />
+                            <TextView android:text="HO" android:textSize="11sp" />
+                            <TextView android:text="Aktif" android:textColor="#2E7D32" android:textSize="11sp" />
+                            <TextView android:text="Edit" android:textColor="@color/green_mtani" android:textSize="11sp" />
+                        </TableRow>
+
+                        <TableRow android:padding="8dp">
+                            <TextView android:text="RMU Jatim" android:textSize="11sp" />
+                            <TextView android:text="RMU" android:textSize="11sp" />
+                            <TextView android:text="Aktif" android:textColor="#2E7D32" android:textSize="11sp" />
+                            <TextView android:text="Edit" android:textColor="@color/green_mtani" android:textSize="11sp" />
+                        </TableRow>
+
+                    </TableLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Audit Log Section -->
+            <LinearLayout
+                android:id="@+id/layout_audit_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Audit Log Aktivitas"
+                    android:textColor="@color/black"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <TableLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:stretchColumns="*">
+
+                            <TableRow android:background="#EEEEEE" android:padding="8dp">
+                                <TextView android:text="Timestamp" android:textStyle="bold" android:textSize="10sp" />
+                                <TextView android:text="User" android:textStyle="bold" android:textSize="10sp" />
+                                <TextView android:text="Aksi" android:textStyle="bold" android:textSize="10sp" />
+                            </TableRow>
+
+                            <TableRow android:padding="8dp">
+                                <TextView android:text="12/06 14:20" android:textSize="10sp" />
+                                <TextView android:text="Admin HO" android:textSize="10sp" />
+                                <TextView android:text="Approval KUR #102" android:textSize="10sp" />
+                            </TableRow>
+
+                            <TableRow android:padding="8dp">
+                                <TextView android:text="12/06 13:45" android:textSize="10sp" />
+                                <TextView android:text="RMU Jatim" android:textSize="10sp" />
+                                <TextView android:text="Login" android:textSize="10sp" />
+                            </TableRow>
+                        </TableLayout>
+
+                        <Button
+                            android:id="@+id/btn_export_audit"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Export Audit Log (Excel)"
+                            android:textAllCaps="false"
+                            android:textColor="@color/green_mtani"
+                            app:icon="@android:drawable/ic_menu_save" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- API Monitor Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="32dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="API BNI Monitor"
+                        android:textColor="@color/black"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Latency: 120ms"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Uptime: 99.9%"
+                            android:textColor="#2E7D32"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Log Error API (Terakhir)"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="12/06 09:15 - Error 500: Connection Timeout (Retried Successfully)"
+                        android:textColor="#F44336"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

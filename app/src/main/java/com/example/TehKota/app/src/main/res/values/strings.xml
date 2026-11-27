@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">OrderFlow - Teh Kota</string>
+    <string name="brand_subtitle">Sistem Kasir &amp; POS Teh Kota</string>
+    
+    <!-- Auth Strings -->
+    <string name="login_title">Selamat Datang di OrderFlow</string>
+    <string name="login_subtitle">Masukkan PIN Karyawan atau Owner</string>
+    <string name="pin_hint">Masukkan 4–6 Digit PIN</string>
+    <string name="btn_login">MASUK SISTEM</string>
+    <string name="quick_kasir">Kasir (PIN: 1234)</string>
+    <string name="quick_owner">Owner (PIN: 9999)</string>
+    <string name="error_pin_empty">Silakan masukkan PIN!</string>
+    <string name="error_pin_invalid">PIN tidak ditemukan atau salah!</string>
+    <string name="logout">Keluar</string>
+    
+    <!-- Kasir Strings -->
+    <string name="kasir_title">Kasir OrderFlow</string>
+    <string name="category_all">Semua</string>
+    <string name="category_tea">Tea Series</string>
+    <string name="category_yakult">Yakult Series</string>
+    <string name="category_blend">Blend Series</string>
+    <string name="category_coffee">Coffee Series</string>
+    <string name="cart_title">Keranjang Pesanan</string>
+    <string name="cart_empty">Keranjang masih kosong</string>
+    <string name="total_tagihan">Total Tagihan</string>
+    <string name="btn_pay_cash">BAYAR TUNAI</string>
+    <string name="btn_pay_qris">BAYAR QRIS</string>
+    <string name="topping_label">Catatan / Topping</string>
+    <string name="add_to_cart">Tambah ke Pesanan</string>
+    <string name="uang_diterima">Uang Diterima</string>
+    <string name="kembalian">Kembalian</string>
+    <string name="btn_process_payment">PROSES PEMBAYARAN</string>
+    <string name="payment_cash_title">Pembayaran Tunai</string>
+    <string name="payment_qris_title">Pembayaran QRIS</string>
+    <string name="qris_instruction">Pindai QR Code di bawah ini untuk membayar:</string>
+    <string name="btn_confirm_qris">KONFIRMASI QRIS BERHASIL</string>
+    <string name="transaction_success">Transaksi Berhasil!</string>
+    <string name="btn_print_pdf">CETAK &amp; BAGIKAN STRUK (PDF)</string>
+    <string name="btn_new_order">TRANSAKSI BARU</string>
+    
+    <!-- Owner Strings -->
+    <string name="owner_title">Owner Dashboard</string>
+    <string name="tab_rekapitulasi">Rekapitulasi Harian</string>
+    <string name="tab_manajemen_menu">Manajemen Menu</string>
+    <string name="omzet_total">Total Omzet</string>
+    <string name="omzet_tunai">Omzet Tunai (Laci)</string>
+    <string name="omzet_qris">Omzet QRIS (Digital)</string>
+    <string name="total_transaksi">Total Transaksi</string>
+    <string name="btn_add_menu">+ Tambah Menu Baru</string>
+    <string name="menu_name_hint">Nama Menu (contoh: Leci Tea)</string>
+    <string name="menu_category_hint">Kategori (Tea/Yakult/Blend/Coffee)</string>
+    <string name="menu_price_hint">Harga (contoh: 10000)</string>
+    <string name="dialog_add_menu">Tambah Menu Baru</string>
+    <string name="dialog_edit_menu">Edit Menu</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_delete">Hapus</string>
+</resources>

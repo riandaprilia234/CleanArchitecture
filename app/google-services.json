@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "100000000000",
+    "firebase_url": "https://tugasfirebase-24410100014-default-rtdb.firebaseio.com",
+    "project_id": "tugasfirebase-24410100014",
+    "storage_bucket": "tugasfirebase-24410100014.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:100000000000:android:abcdef1234567890abcdef",
+        "android_client_info": {
+          "package_name": "com.rianda.tugasfirebase_24410100014_rianda"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyPLACEHOLDER_REPLACE_WITH_YOUR_FIREBASE_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

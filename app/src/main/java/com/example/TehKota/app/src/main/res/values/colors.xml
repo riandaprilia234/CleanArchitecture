@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Primary - Teh Kota Teal & Green -->
+    <color name="brand_primary">#00796B</color>
+    <color name="brand_primary_dark">#004D40</color>
+    <color name="brand_primary_light">#E0F2F1</color>
+    <color name="brand_accent">#F59E0B</color>
+    <color name="brand_secondary">#10B981</color>
+    
+    <!-- Action Colors -->
+    <color name="cash_green">#059669</color>
+    <color name="cash_green_dark">#047857</color>
+    <color name="cash_green_light">#D1FAE5</color>
+    
+    <color name="qris_blue">#2563EB</color>
+    <color name="qris_blue_dark">#1D4ED8</color>
+    <color name="qris_blue_light">#DBEAFE</color>
+    
+    <color name="danger_red">#DC2626</color>
+    <color name="danger_red_light">#FEE2E2</color>
+    
+    <color name="warning_yellow">#D97706</color>
+    <color name="warning_yellow_light">#FEF3C7</color>
+    
+    <!-- Neutral Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#111827</color>
+    <color name="gray_50">#F9FAFB</color>
+    <color name="gray_100">#F3F4F6</color>
+    <color name="gray_200">#E5E7EB</color>
+    <color name="gray_300">#D1D5DB</color>
+    <color name="gray_400">#9CA3AF</color>
+    <color name="gray_500">#6B7280</color>
+    <color name="gray_600">#4B5563</color>
+    <color name="gray_700">#374151</color>
+    <color name="gray_800">#1F2937</color>
+    <color name="gray_900">#111827</color>
+    
+    <!-- Category Badge Colors -->
+    <color name="cat_tea">#E8F5E9</color>
+    <color name="cat_tea_text">#2E7D32</color>
+    <color name="cat_yakult">#FFF3E0</color>
+    <color name="cat_yakult_text">#E65100</color>
+    <color name="cat_blend">#F3E5F5</color>
+    <color name="cat_blend_text">#7B1FA2</color>
+    <color name="cat_coffee">#EFEBE9</color>
+    <color name="cat_coffee_text">#4E342E</color>
+</resources>

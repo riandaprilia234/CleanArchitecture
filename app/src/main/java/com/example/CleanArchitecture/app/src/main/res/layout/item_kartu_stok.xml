@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Satu baris di kartu stok: No Nota | Tanggal | Keterangan | Masuk | Keluar | Sisa -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingVertical="6dp"
+    android:paddingHorizontal="4dp">
+
+    <TextView
+        android:id="@+id/tvNoNota"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:gravity="center"
+        android:textSize="11sp"
+        android:padding="2dp" />
+
+    <TextView
+        android:id="@+id/tvTanggal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textSize="11sp"
+        android:padding="2dp" />
+
+    <TextView
+        android:id="@+id/tvKeterangan"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.5"
+        android:gravity="start"
+        android:textSize="11sp"
+        android:padding="2dp" />
+
+    <TextView
+        android:id="@+id/tvMasuk"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.6"
+        android:gravity="center"
+        android:textColor="#388E3C"
+        android:textStyle="bold"
+        android:textSize="11sp"
+        android:padding="2dp" />
+
+    <TextView
+        android:id="@+id/tvKeluar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.6"
+        android:gravity="center"
+        android:textColor="#C62828"
+        android:textStyle="bold"
+        android:textSize="11sp"
+        android:padding="2dp" />
+
+    <TextView
+        android:id="@+id/tvSisa"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.6"
+        android:gravity="center"
+        android:textColor="#1565C0"
+        android:textStyle="bold"
+        android:textSize="11sp"
+        android:padding="2dp" />
+
+</LinearLayout>

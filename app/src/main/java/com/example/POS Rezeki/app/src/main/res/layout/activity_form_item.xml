@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:device="spec:width=1280dp,height=800dp,orientation=landscape">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="Form Item" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="10">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="6"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/et_kode"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:hint="Kode"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:background="@drawable/edittext_border"
+                        android:layout_marginBottom="8dp"
+                        android:textSize="16sp"
+                        android:importantForAutofill="no"
+                        android:inputType="text" />
+
+                    <EditText
+                        android:id="@+id/et_nama"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:hint="Nama"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:background="@drawable/edittext_border"
+                        android:layout_marginBottom="8dp"
+                        android:textSize="16sp"
+                        android:importantForAutofill="no"
+                        android:inputType="text" />
+
+                    <EditText
+                        android:id="@+id/et_satuan"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:hint="Satuan"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:background="@drawable/edittext_border"
+                        android:layout_marginBottom="8dp"
+                        android:textSize="16sp"
+                        android:importantForAutofill="no"
+                        android:inputType="text" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_harga"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        app:hintEnabled="false">
+                        <EditText
+                            android:id="@+id/et_harga"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:hint="Harga"
+                            android:inputType="numberDecimal"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="@drawable/edittext_border"
+                            android:textSize="16sp"
+                            android:importantForAutofill="no" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <EditText
+                        android:id="@+id/et_diskon"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:hint="Diskon (%)"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:background="@drawable/edittext_border"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp"
+                        android:textSize="16sp"
+                        android:importantForAutofill="no"
+                        android:inputType="numberDecimal" />
+
+                    <EditText
+                        android:id="@+id/et_gudang"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:hint="Gudang"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:background="@drawable/edittext_border"
+                        android:textSize="16sp"
+                        android:importantForAutofill="no"
+                        android:inputType="text" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/img_form"
+                    android:layout_width="0dp"
+                    android:layout_height="224dp"
+                    android:layout_weight="4"
+                    android:layout_marginStart="24dp"
+                    android:background="#DDDDDD"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/baseline_home_24"
+                    android:contentDescription="Gambar Item" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                android:gravity="end">
+
+                <Button
+                    android:id="@+id/btn_save"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:text="Save"
+                    android:layout_marginEnd="8dp"
+                    android:textSize="14sp"
+                    android:textColor="@android:color/white"
+                    style="@style/Widget.MaterialComponents.Button" />
+
+                <Button
+                    android:id="@+id/btn_delete"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:text="Delete"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="#FF0000"
+                    android:textSize="14sp"
+                    android:textColor="@android:color/white"
+                    style="@style/Widget.MaterialComponents.Button" />
+
+                <Button
+                    android:id="@+id/btn_close"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:text="Cancel"
+                    android:textSize="14sp"
+                    android:textColor="@android:color/white"
+                    style="@style/Widget.MaterialComponents.Button" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

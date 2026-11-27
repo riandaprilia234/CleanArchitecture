@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="260dp"
+    android:viewportWidth="260"
+    android:viewportHeight="260">
+
+    <!-- QR Background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,0h260v260h-260z" />
+
+    <!-- Outer Frame & Border -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M20,20h70v70h-70z M30,30h50v50h-50z" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M40,40h30v30h-30z" />
+
+    <!-- Top Right Corner -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M170,20h70v70h-70z M180,30h50v50h-50z" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M190,40h30v30h-30z" />
+
+    <!-- Bottom Left Corner -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M20,170h70v70h-70z M30,180h50v50h-50z" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M40,190h30v30h-30z" />
+
+    <!-- QR Pattern Blocks -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M105,20h20v20h-20z M135,20h20v10h-20z M105,50h10v20h-10z M125,45h30v15h-30z M105,80h40v15h-40z M155,75h15v20h-15z M20,105h20v15h-20z M50,105h15v30h-15z M75,115h30v15h-30z M115,105h30v25h-30z M155,105h20v15h-20z M185,105h25v20h-25z M220,105h20v30h-20z" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M20,145h35v15h-35z M65,140h35v20h-35z M110,140h20v25h-20z M140,135h40v20h-40z M190,135h20v25h-20z M220,145h20v15h-20z" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M105,170h20v20h-20z M135,170h30v15h-30z M175,170h20v25h-20z M205,170h35v20h-35z M105,200h35v15h-35z M150,195h20v30h-20z M180,205h25v15h-25z M215,200h25v25h-25z M105,225h20v15h-20z M135,230h45v10h-45z M190,230h20v10h-20z M220,235h20v5h-20z" />
+
+    <!-- Center Logo Emblem (Teh Kota Emblem) -->
+    <path
+        android:fillColor="#1B5E20"
+        android:pathData="M110,110h40v40h-40z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M116,116h28v28h-28z" />
+    <path
+        android:fillColor="#1B5E20"
+        android:pathData="M122,122h16v16h-16z" />
+</vector>

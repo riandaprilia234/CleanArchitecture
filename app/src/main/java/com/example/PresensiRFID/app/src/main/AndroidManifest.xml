@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:label="Presensi RFID"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+
+        <activity android:name=".auth.LoginActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".auth.RegisterActivity" />
+        <activity android:name=".dosen.DashboardDosenActivity" />
+        <activity android:name=".dosen.SesiActivity" />
+        <activity android:name=".dosen.LogActivity" />
+        <activity android:name=".mahasiswa.DashboardMahasiswaActivity" />
+        <activity android:name=".mahasiswa.DaftarKartuActivity" />
+        <activity android:name=".mahasiswa.PresensiActivity" />
+    </application>
+</manifest>

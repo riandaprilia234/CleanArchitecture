@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_transaksi"
+        android:title="Transaksi Jual"
+        android:icon="@drawable/rounded_add_card_24" />
+    <item
+        android:id="@+id/nav_transaksi_beli"
+        android:title="Transaksi Beli"
+        android:icon="@drawable/rounded_add_card_24" />
+    <item
+        android:id="@+id/nav_item_jual"
+        android:title="Item Jual"
+        android:icon="@drawable/rounded_add_card_24" />
+    <item
+        android:id="@+id/nav_item_beli"
+        android:title="Item Beli"
+        android:icon="@drawable/rounded_add_card_24" />
+</menu>

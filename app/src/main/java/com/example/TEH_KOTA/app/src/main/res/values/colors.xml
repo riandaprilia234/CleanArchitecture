@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Primary Teh Kota Brand Colors -->
+    <color name="primary_green">#1B5E20</color>
+    <color name="primary_green_dark">#0F3813</color>
+    <color name="primary_green_light">#E8F5E9</color>
+    <color name="primary_green_accent">#2E7D32</color>
+    <color name="accent_lime">#7CB342</color>
+
+    <!-- Contrast Payment Buttons -->
+    <color name="btn_cash_green">#00897B</color>
+    <color name="btn_cash_green_dark">#00695C</color>
+    <color name="btn_qris_blue">#1565C0</color>
+    <color name="btn_qris_blue_dark">#0D47A1</color>
+
+    <!-- Owner Dashboard & Stat Cards -->
+    <color name="card_tunai_bg">#E0F2F1</color>
+    <color name="card_tunai_text">#00695C</color>
+    <color name="card_qris_bg">#E3F2FD</color>
+    <color name="card_qris_text">#1565C0</color>
+    <color name="card_total_bg">#E8F5E9</color>
+    <color name="card_total_text">#1B5E20</color>
+    <color name="card_count_bg">#FFF3E0</color>
+    <color name="card_count_text">#E65100</color>
+
+    <!-- UI Neutral & Surface Colors -->
+    <color name="bg_light">#F8F9FA</color>
+    <color name="card_surface">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#9E9E9E</color>
+    <color name="divider">#EEEEEE</color>
+    <color name="border_stroke">#E0E0E0</color>
+    <color name="danger_red">#D32F2F</color>
+    <color name="danger_red_light">#FFEBEE</color>
+</resources>

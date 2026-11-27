@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">DataMahasiswa</string>
+    <string name="title_input">Form Input Data Mahasiswa</string>
+    <string name="hint_nama">Nama Lengkap</string>
+    <string name="hint_nim">NIM</string>
+    <string name="btn_kirim">Kirim Data</string>
+    <string name="title_detail">Detail Data Mahasiswa</string>
+    <string name="result_nama">Nama: %s</string>
+    <string name="result_nim">NIM: %s</string>
+</resources>

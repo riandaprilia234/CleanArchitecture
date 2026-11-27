@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- Input judul baru dalam dialog edit -->
+    <EditText
+        android:id="@+id/etJudulEdit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Judul baru"
+        android:inputType="text"
+        android:textSize="14sp" />
+
+    <!-- Input isi baru dalam dialog edit -->
+    <EditText
+        android:id="@+id/etIsiEdit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Isi baru"
+        android:inputType="textMultiLine"
+        android:lines="3"
+        android:gravity="top"
+        android:textSize="14sp" />
+
+</LinearLayout>

@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "364441024843",
+    "firebase_url": "https://tugasfirebase-rianda-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "tugasfirebase-rianda",
+    "storage_bucket": "tugasfirebase-rianda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:364441024843:android:fc7738b4903b9f98aad0ce",
+        "android_client_info": {
+          "package_name": "com.rianda.tugasfirebase_24410100014_rianda"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYhLzz-mudQQ_VHMqGaWSdRmd0szHWaFc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

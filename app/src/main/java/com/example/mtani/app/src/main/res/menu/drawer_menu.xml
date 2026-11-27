@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:icon="@android:drawable/ic_menu_today"
+            android:title="Dashboard" />
+        <item
+            android:id="@+id/nav_petani"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="Data Petani" />
+        <item
+            android:id="@+id/nav_budidaya"
+            android:icon="@android:drawable/ic_menu_gallery"
+            android:title="Monitoring Budidaya" />
+        <item
+            android:id="@+id/nav_prakredit"
+            android:icon="@android:drawable/ic_menu_edit"
+            android:title="Modul PraKredit" />
+        <item
+            android:id="@+id/nav_procurement"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="Vendor Procurement" />
+        <item
+            android:id="@+id/nav_pembayaran"
+            android:icon="@android:drawable/ic_menu_send"
+            android:title="Pembayaran &amp; Transfer" />
+        <item
+            android:id="@+id/nav_transaksi"
+            android:icon="@android:drawable/ic_menu_save"
+            android:title="Transaksi" />
+        <item
+            android:id="@+id/nav_api"
+            android:icon="@android:drawable/ic_menu_share"
+            android:title="API Monitoring" />
+        <item
+            android:id="@+id/nav_security"
+            android:icon="@android:drawable/ic_lock_idle_lock"
+            android:title="Security &amp; Admin" />
+        <item
+            android:id="@+id/nav_panen"
+            android:icon="@android:drawable/ic_input_add"
+            android:title="Panen &amp; Pelunasan" />
+        <item
+            android:id="@+id/nav_laporan"
+            android:icon="@android:drawable/ic_menu_sort_by_size"
+            android:title="Laporan" />
+        <item
+            android:id="@+id/nav_pengguna"
+            android:icon="@android:drawable/ic_menu_my_calendar"
+            android:title="Manajemen Pengguna" />
+        <item
+            android:id="@+id/nav_pengaturan"
+            android:icon="@android:drawable/ic_menu_preferences"
+            android:title="Pengaturan" />
+    </group>
+
+    <item android:title="Akun">
+        <menu>
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="Keluar" />
+        </menu>
+    </item>
+</menu>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="kpi_omzet">#2196F3</color>
+    <color name="kpi_profit">#8BC34A</color>
+    <color name="kpi_margin">#3F51B5</color>
+    <color name="kpi_transaksi">#FFC107</color>
+    <color name="kpi_basket">#795548</color>
+
+    <color name="text_secondary">#757575</color>
+    <color name="trend_up">#4CAF50</color>
+    <color name="trend_down">#F44336</color>
+    <color name="bg_dashboard">#F5F7FA</color>
+</resources>

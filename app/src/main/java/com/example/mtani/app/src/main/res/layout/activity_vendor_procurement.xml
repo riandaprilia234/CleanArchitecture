@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    tools:context="com.rianda.mtani.VendorProcurementActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@android:drawable/ic_menu_revert"
+            app:title="Vendor Procurement"
+            app:titleTextColor="@color/black" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Breadcrumb -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Procurement > Purchase Order"
+                android:textColor="@android:color/darker_gray"
+                android:textSize="12sp" />
+
+            <!-- Action Button -->
+            <Button
+                android:id="@+id/btn_create_po"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/green_mtani"
+                android:text="+ Buat PO Baru"
+                android:textAllCaps="false"
+                app:icon="@android:drawable/ic_menu_add" />
+
+            <!-- PO List Table -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <TableLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stretchColumns="*">
+
+                        <TableRow android:background="#EEEEEE" android:padding="8dp">
+                            <TextView android:text="No PO" android:textStyle="bold" />
+                            <TextView android:text="Vendor" android:textStyle="bold" />
+                            <TextView android:text="Total" android:textStyle="bold" />
+                            <TextView android:text="Status" android:textStyle="bold" />
+                        </TableRow>
+
+                        <!-- Mock Data Row -->
+                        <TableRow android:padding="8dp">
+                            <TextView android:text="PO-001" />
+                            <TextView android:text="Pupuk Indo" />
+                            <TextView android:text="15.5jt" />
+                            <TextView android:text="Approved" android:textColor="#4CAF50" />
+                        </TableRow>
+
+                        <TableRow android:padding="8dp">
+                            <TextView android:text="PO-002" />
+                            <TextView android:text="Benih Jaya" />
+                            <TextView android:text="8.2jt" />
+                            <TextView android:text="Submitted" android:textColor="#FBC02D" />
+                        </TableRow>
+
+                    </TableLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Status Tracker Visualization -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Status Tracker (PO-001)"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <!-- Draft -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <View android:layout_width="16dp" android:layout_height="16dp" android:background="@android:drawable/presence_online" android:backgroundTint="#4CAF50" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Draft" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <View android:layout_width="20dp" android:layout_height="2dp" android:background="#4CAF50" />
+
+                    <!-- Submitted -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <View android:layout_width="16dp" android:layout_height="16dp" android:background="@android:drawable/presence_online" android:backgroundTint="#4CAF50" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Submitted" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <View android:layout_width="20dp" android:layout_height="2dp" android:background="#4CAF50" />
+
+                    <!-- Approved -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <View android:layout_width="16dp" android:layout_height="16dp" android:background="@android:drawable/presence_online" android:backgroundTint="#4CAF50" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Approved" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <View android:layout_width="20dp" android:layout_height="2dp" android:background="#E0E0E0" />
+
+                    <!-- Paid -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <View android:layout_width="16dp" android:layout_height="16dp" android:background="@android:drawable/presence_online" android:backgroundTint="#E0E0E0" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Paid" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <View android:layout_width="20dp" android:layout_height="2dp" android:background="#E0E0E0" />
+
+                    <!-- Delivered -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <View android:layout_width="16dp" android:layout_height="16dp" android:background="@android:drawable/presence_online" android:backgroundTint="#E0E0E0" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Delivered" android:textSize="10sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Head Office Action -->
+            <Button
+                android:id="@+id/btn_generate_si"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/green_mtani"
+                android:text="Generate Standing Instruction (SI)"
+                android:textAllCaps="false" />
+
+            <!-- Additional RMU Actions -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_upload_invoice"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Upload Invoice"
+                    android:textAllCaps="false" />
+
+                <Button
+                    android:id="@+id/btn_retur"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="Retur Barang"
+                    android:textAllCaps="false"
+                    android:textColor="#F44336" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_serah_terima"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="32dp"
+                android:text="Form Serah Terima (Handover)"
+                android:textAllCaps="false"
+                android:textColor="@color/green_mtani" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

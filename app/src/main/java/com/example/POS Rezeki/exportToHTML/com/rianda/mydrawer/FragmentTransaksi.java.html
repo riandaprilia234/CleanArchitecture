@@ -1,0 +1,203 @@
+<html>
+<head>
+<title>FragmentTransaksi.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #ed864a;}
+.s1 { color: #ebebeb;}
+.s2 { color: #ed864a; font-weight: bold;}
+.s3 { color: #54b33e;}
+.s4 { color: #33ccff; font-weight: bold;}
+</style>
+</head>
+<body bgcolor="#131314">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+FragmentTransaksi.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com.rianda.mydrawer</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">android.app.DatePickerDialog</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android.os.Bundle</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android.view.LayoutInflater</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android.view.View</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android.view.ViewGroup</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android.widget.Button</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android.widget.EditText</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android.widget.TextView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android.widget.Toast</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">androidx.annotation.NonNull</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx.annotation.Nullable</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx.fragment.app.Fragment</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx.recyclerview.widget.GridLayoutManager</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx.recyclerview.widget.LinearLayoutManager</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx.recyclerview.widget.RecyclerView</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java.text.SimpleDateFormat</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java.util.ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java.util.Calendar</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java.util.Date</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java.util.List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java.util.Locale</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">FragmentTransaksi </span><span class="s0">extends </span><span class="s1">Fragment {</span>
+    <span class="s0">private </span><span class="s1">RecyclerView rvProduk</span><span class="s2">, </span><span class="s1">rvCart</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">DbHelper dbHelper</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">List&lt;ItemModel&gt; produkList</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">ProductSelectionAdapter adapterProduk</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">CartAdapter cartAdapter</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">List&lt;DetailTransaksiModel&gt; cartList = </span><span class="s0">new </span><span class="s1">ArrayList&lt;&gt;()</span><span class="s2">;</span>
+    
+    <span class="s0">private </span><span class="s1">EditText etTanggal</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">TextView tvTotal</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Button btnSave</span><span class="s2">, </span><span class="s1">btnClose</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String currentKodeTr</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Calendar calendar = Calendar.getInstance()</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">FragmentTransaksi() {}</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">View onCreateView(@NonNull LayoutInflater inflater</span><span class="s2">, </span><span class="s1">@Nullable ViewGroup container</span><span class="s2">, </span><span class="s1">@Nullable Bundle savedInstanceState) {</span>
+        <span class="s1">View view = inflater.inflate(R.layout.fragment_transaksi</span><span class="s2">, </span><span class="s1">container</span><span class="s2">, </span><span class="s0">false</span><span class="s1">)</span><span class="s2">;</span>
+
+        <span class="s1">dbHelper = </span><span class="s0">new </span><span class="s1">DbHelper(requireContext())</span><span class="s2">;</span>
+        
+        <span class="s1">rvProduk = view.findViewById(R.id.rv_produk)</span><span class="s2">;</span>
+        <span class="s1">rvCart = view.findViewById(R.id.rv_cart)</span><span class="s2">;</span>
+        <span class="s1">etTanggal = view.findViewById(R.id.et_tgl_transaksi)</span><span class="s2">;</span>
+        <span class="s1">tvTotal = view.findViewById(R.id.tv_total_belanja)</span><span class="s2">;</span>
+        <span class="s1">btnSave = view.findViewById(R.id.btn_save_transaksi)</span><span class="s2">;</span>
+        <span class="s1">btnClose = view.findViewById(R.id.btn_close_transaksi)</span><span class="s2">;</span>
+
+        <span class="s1">setupAwal()</span><span class="s2">;</span>
+        <span class="s1">loadProduk()</span><span class="s2">;</span>
+        <span class="s1">setupCart()</span><span class="s2">;</span>
+
+        <span class="s0">if </span><span class="s1">(etTanggal != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">etTanggal.setFocusable(</span><span class="s0">false</span><span class="s1">)</span><span class="s2">;</span>
+            <span class="s1">etTanggal.setOnClickListener(v -&gt; showDatePicker())</span><span class="s2">;</span>
+        <span class="s1">}</span>
+
+        <span class="s0">if </span><span class="s1">(btnSave != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">btnSave.setOnClickListener(v -&gt; simpanTransaksi())</span><span class="s2">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(btnClose != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">btnClose.setOnClickListener(v -&gt; getParentFragmentManager().popBackStack())</span><span class="s2">;</span>
+        <span class="s1">}</span>
+
+        <span class="s0">return </span><span class="s1">view</span><span class="s2">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">showDatePicker() {</span>
+        <span class="s0">new </span><span class="s1">DatePickerDialog(requireContext()</span><span class="s2">, </span><span class="s1">(view</span><span class="s2">, </span><span class="s1">year</span><span class="s2">, </span><span class="s1">month</span><span class="s2">, </span><span class="s1">dayOfMonth) -&gt; {</span>
+            <span class="s1">calendar.set(Calendar.YEAR</span><span class="s2">, </span><span class="s1">year)</span><span class="s2">;</span>
+            <span class="s1">calendar.set(Calendar.MONTH</span><span class="s2">, </span><span class="s1">month)</span><span class="s2">;</span>
+            <span class="s1">calendar.set(Calendar.DAY_OF_MONTH</span><span class="s2">, </span><span class="s1">dayOfMonth)</span><span class="s2">;</span>
+            <span class="s1">updateLabel()</span><span class="s2">;</span>
+        <span class="s1">}</span><span class="s2">, </span><span class="s1">calendar.get(Calendar.YEAR)</span><span class="s2">, </span><span class="s1">calendar.get(Calendar.MONTH)</span><span class="s2">, </span><span class="s1">calendar.get(Calendar.DAY_OF_MONTH)).show()</span><span class="s2">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">updateLabel() {</span>
+        <span class="s1">String myFormat = </span><span class="s3">&quot;dd-MM-yyyy&quot;</span><span class="s2">;</span>
+        <span class="s1">SimpleDateFormat sdf = </span><span class="s0">new </span><span class="s1">SimpleDateFormat(myFormat</span><span class="s2">, </span><span class="s1">Locale.getDefault())</span><span class="s2">;</span>
+        <span class="s1">etTanggal.setText(sdf.format(calendar.getTime()))</span><span class="s2">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">setupAwal() {</span>
+        <span class="s1">currentKodeTr = </span><span class="s3">&quot;TRX&quot; </span><span class="s1">+ System.currentTimeMillis()</span><span class="s2">;</span>
+        <span class="s1">updateLabel()</span><span class="s2">;</span>
+        <span class="s1">cartList.clear()</span><span class="s2">;</span>
+        <span class="s1">updateTotal()</span><span class="s2">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">loadProduk() {</span>
+        <span class="s1">produkList = dbHelper.getAllItemsJual()</span><span class="s2">;</span>
+        <span class="s1">adapterProduk = </span><span class="s0">new </span><span class="s1">ProductSelectionAdapter(produkList</span><span class="s2">, </span><span class="s0">this</span><span class="s1">::addToCart)</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s1">(rvProduk != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">rvProduk.setLayoutManager(</span><span class="s0">new </span><span class="s1">GridLayoutManager(requireContext()</span><span class="s2">, </span><span class="s4">3</span><span class="s1">))</span><span class="s2">;</span>
+            <span class="s1">rvProduk.setAdapter(adapterProduk)</span><span class="s2">;</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">setupCart() {</span>
+        <span class="s1">cartAdapter = </span><span class="s0">new </span><span class="s1">CartAdapter(cartList</span><span class="s2">, </span><span class="s0">this</span><span class="s1">::removeFromCart)</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s1">(rvCart != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">rvCart.setLayoutManager(</span><span class="s0">new </span><span class="s1">LinearLayoutManager(requireContext()))</span><span class="s2">;</span>
+            <span class="s1">rvCart.setAdapter(cartAdapter)</span><span class="s2">;</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">addToCart(ItemModel product) {</span>
+        <span class="s0">boolean </span><span class="s1">found = </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s1">(DetailTransaksiModel d : cartList) {</span>
+            <span class="s0">if </span><span class="s1">(d.getKodeItem().equals(product.getKode())) {</span>
+                <span class="s1">d.setQty(d.getQty() + </span><span class="s4">1</span><span class="s1">)</span><span class="s2">;</span>
+                <span class="s1">found = </span><span class="s0">true</span><span class="s2">;</span>
+                <span class="s0">break</span><span class="s2">;</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+
+        <span class="s0">if </span><span class="s1">(!found) {</span>
+            <span class="s1">cartList.add(</span><span class="s0">new </span><span class="s1">DetailTransaksiModel(</span>
+                    <span class="s1">currentKodeTr</span><span class="s2">,</span>
+                    <span class="s1">product.getKode()</span><span class="s2">,</span>
+                    <span class="s1">product.getNama()</span><span class="s2">,</span>
+                    <span class="s1">product.getSatuan()</span><span class="s2">,</span>
+                    <span class="s4">1</span><span class="s2">,</span>
+                    <span class="s1">product.getHarga()</span><span class="s2">,</span>
+                    <span class="s1">product.getHarga()</span>
+            <span class="s1">))</span><span class="s2">;</span>
+        <span class="s1">}</span>
+
+        <span class="s0">if </span><span class="s1">(cartAdapter != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">cartAdapter.notifyDataSetChanged()</span><span class="s2">;</span>
+        <span class="s1">}</span>
+        <span class="s1">updateTotal()</span><span class="s2">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">removeFromCart(DetailTransaksiModel item) {</span>
+        <span class="s0">if </span><span class="s1">(item.getQty() &gt; </span><span class="s4">1</span><span class="s1">) {</span>
+            <span class="s1">item.setQty(item.getQty() - </span><span class="s4">1</span><span class="s1">)</span><span class="s2">;</span>
+        <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+            <span class="s1">cartList.remove(item)</span><span class="s2">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(cartAdapter != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">cartAdapter.notifyDataSetChanged()</span><span class="s2">;</span>
+        <span class="s1">}</span>
+        <span class="s1">updateTotal()</span><span class="s2">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">updateTotal() {</span>
+        <span class="s0">double </span><span class="s1">grandTotal = </span><span class="s4">0</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s1">(DetailTransaksiModel d : cartList) {</span>
+            <span class="s1">grandTotal += d.getSubtotal()</span><span class="s2">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(tvTotal != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">tvTotal.setText(</span><span class="s0">new </span><span class="s1">java.text.DecimalFormat(</span><span class="s3">&quot;#.##&quot;</span><span class="s1">).format(grandTotal))</span><span class="s2">;</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private void </span><span class="s1">simpanTransaksi() {</span>
+        <span class="s0">if </span><span class="s1">(cartList.isEmpty()) {</span>
+            <span class="s1">Toast.makeText(getContext()</span><span class="s2">, </span><span class="s3">&quot;Keranjang kosong!&quot;</span><span class="s2">, </span><span class="s1">Toast.LENGTH_SHORT).show()</span><span class="s2">;</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s1">}</span>
+
+        <span class="s0">double </span><span class="s1">grandTotal = </span><span class="s4">0</span><span class="s2">;</span>
+        <span class="s0">for </span><span class="s1">(DetailTransaksiModel d : cartList) grandTotal += d.getSubtotal()</span><span class="s2">;</span>
+
+        <span class="s1">String tglStr = etTanggal != </span><span class="s0">null </span><span class="s1">? etTanggal.getText().toString() : </span><span class="s3">&quot;&quot;</span><span class="s2">;</span>
+        <span class="s0">boolean </span><span class="s1">success = dbHelper.insertTransaksi(currentKodeTr</span><span class="s2">, </span><span class="s1">tglStr</span><span class="s2">, </span><span class="s1">grandTotal</span><span class="s2">, </span><span class="s1">cartList)</span><span class="s2">;</span>
+
+        <span class="s0">if </span><span class="s1">(success) {</span>
+            <span class="s1">Toast.makeText(getContext()</span><span class="s2">, </span><span class="s3">&quot;Transaksi Berhasil!&quot;</span><span class="s2">, </span><span class="s1">Toast.LENGTH_SHORT).show()</span><span class="s2">;</span>
+            <span class="s1">getParentFragmentManager().popBackStack()</span><span class="s2">;</span>
+        <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+            <span class="s1">Toast.makeText(getContext()</span><span class="s2">, </span><span class="s3">&quot;Gagal menyimpan!&quot;</span><span class="s2">, </span><span class="s1">Toast.LENGTH_SHORT).show()</span><span class="s2">;</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+<span class="s1">}</span></pre>
+</body>
+</html>

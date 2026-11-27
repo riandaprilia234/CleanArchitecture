@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Background white -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,0h100v100H0z"/>
+    <!-- Outer Corners -->
+    <path
+        android:fillColor="#111827"
+        android:pathData="M10,10h30v30H10V10z M16,16v18h18V16H16z M20,20h10v10H20V20z"/>
+    <path
+        android:fillColor="#111827"
+        android:pathData="M60,10h30v30H60V10z M66,16v18h18V16H66z M70,20h10v10H70V20z"/>
+    <path
+        android:fillColor="#111827"
+        android:pathData="M10,60h30v30H10V60z M16,66v18h18V66H16z M20,70h10v10H20V70z"/>
+    <!-- QR Data Patterns -->
+    <path
+        android:fillColor="#111827"
+        android:pathData="M45,12h6v6h-6z M45,22h6v6h-6z M45,32h6v6h-6z M12,45h6v6h-6z M22,45h6v6h-6z M32,45h6v6h-6z M45,45h10v10H45z M60,45h6v6h-6z M72,45h6v6h-6z M82,45h6v6h-6z M60,60h10v10H60z M75,60h15v6H75z M60,75h6v15h-6z M70,75h10v10H70z M82,82h8v8h-8z M45,62h6v6h-6z M45,72h6v6h-6z M45,82h6v6h-6z M32,72h6v6h-6z M22,82h6v6h-6z"/>
+    <!-- Center Teh Kota Logo Emblem -->
+    <path
+        android:fillColor="#00796B"
+        android:pathData="M42,42h16v16H42z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,45h8v2h-3v7h-2v-7h-3z"/>
+</vector>

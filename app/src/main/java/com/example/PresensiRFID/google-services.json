@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "198072807010",
+    "project_id": "presensi-rfid-76d7b",
+    "storage_bucket": "presensi-rfid-76d7b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:198072807010:android:36b34c12b99eda51b72b3b",
+        "android_client_info": {
+          "package_name": "com.rianda.presensifrid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHOKXDbM6w1bb-umcaXjREYfJzPan7AFk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

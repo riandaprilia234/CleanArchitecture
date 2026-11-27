@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:background="#7E57C2"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tv_cart_kode"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:text="P01"
+            android:textColor="@android:color/white"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tv_cart_nama"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Nama Produk"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginStart="4dp"/>
+
+        <TextView
+            android:id="@+id/tv_cart_satuan"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:text="pcs"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:gravity="center"/>
+
+        <TextView
+            android:id="@+id/tv_cart_harga"
+            android:layout_width="60dp"
+            android:layout_height="wrap_content"
+            android:text="2000"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:gravity="end"/>
+
+        <TextView
+            android:id="@+id/tv_cart_qty"
+            android:layout_width="30dp"
+            android:layout_height="wrap_content"
+            android:text="2"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/rounded_qty_bg"/>
+
+        <TextView
+            android:id="@+id/tv_cart_subtotal"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:text="4000"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:gravity="end"/>
+
+    </LinearLayout>
+</LinearLayout>

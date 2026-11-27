@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "875999874492",
+    "project_id": "belajar-firebase-42373",
+    "storage_bucket": "belajar-firebase-42373.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:875999874492:android:326349688cb3f7c8442fb9",
+        "android_client_info": {
+          "package_name": "com.rianda.praktikum05"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfwFKAFJ_wNz14innsshwlu2t5PvoYxlM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
